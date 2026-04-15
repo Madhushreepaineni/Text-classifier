@@ -1,22 +1,22 @@
-import pandas as pd
-import re
-import nltk
+import pandas as pd 
+import re # regular expression-remove punctuation and patterns in txt
+import nltk 
 from nltk.corpus import stopwords
-from nltk.tokenize import word_tokenize
+from nltk.tokenize import word_tokenize 
 
-nltk.download('stopwords')
-nltk.download('punkt')
+nltk.download('stopwords') # for 1st time dwnld from internet and later use it in cached version
+nltk.download('punkt')  #dwnlds the tpkennizer data which nltk needs to split sen to words
 nltk.download('punkt_tab')
 
-def clean_text(text):
+def clean_text(text): #first func
     text=text.lower()
     text = re.sub(r'[^a-z\s]', '', text)
     tokens=word_tokenize(text)
-    stop_words=set(stopwords.words('english'))
-    tokens=[word for word in tokens if word not in stop_words]
-    return ' '.join(tokens)
+    stop_words=set(stopwords.words('english')) #using set bcoz it is faster to search than list
+    tokens=[word for word in tokens if word not in stop_words] # list comprehension method 
+    return ' '.join(tokens) #joins back words with single str with spaces
 
-def assign_label(row):
+def assign_label(row): #second func - assign labels 
     text = row['text'].lower()
     
     if row['label'] == 'spam':
@@ -48,7 +48,7 @@ def assign_label(row):
     else:
         return 'Query'
 
-def load_and_prepare_data():
+def load_and_prepare_data(): #3rd func
     df=pd.read_csv('data/dataset.csv',encoding='latin-1',usecols=['v1','v2'])
     df=df[['v1','v2']]
     df.columns=['label','text']
